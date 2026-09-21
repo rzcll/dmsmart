@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SMART DM</title>
- 
+  
   <script src="https://cdn.tailwindcss.com"></script>
- 
+  
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
- 
+  
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script>
     // Konfigurasi Babel
@@ -20,7 +20,7 @@
       ]
     });
   </script>
- 
+  
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.288.0/dist/umd/lucide.min.js"></script>
 
@@ -48,7 +48,7 @@
     ::-webkit-scrollbar-track { background: var(--bg-color); border-radius: 10px; box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
- 
+    
     .neu-bg {
       background-color: var(--bg-color);
     }
@@ -146,16 +146,16 @@
 
   <script type="text/babel" data-presets="my-custom-preset">
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhTsJopL7CiDoHMFZWsiX4AGxsPI5W-wAtLvlTT41-NA2ViEbkAuPQx7mB1hCMR79F/exec';
- 
+    
     const { useState, useEffect, useRef } = React;
- 
+    
     const iconMap = {
       FileUp: 'file-up', Download: 'download', Search: 'search', Trash2: 'trash-2',
       FileSpreadsheet: 'file-spreadsheet', CheckCircle2: 'check-circle-2', AlertCircle: 'alert-circle',
       Loader2: 'loader-2', Filter: 'filter', Users: 'users', Activity: 'activity', FolderOpen: 'folder-open',
       AlertTriangle: 'alert-triangle', ChevronRight: 'chevron-right', ChevronLeft: 'chevron-left', RefreshCw: 'refresh-cw',
       UploadCloud: 'upload-cloud', Database: 'database', Check: 'check', ArrowRight: 'arrow-right',
-      ArrowLeft: 'arrow-left', CloudUpload: 'cloud-upload', Copy: 'copy', Home: 'home', User: 'user',
+      ArrowLeft: 'arrow-left', CloudUpload: 'cloud-upload', Copy: 'copy', Home: 'home', User: 'user', 
       Lock: 'lock', LogIn: 'log-in', ExternalLink: 'external-link'
     };
 
@@ -174,16 +174,16 @@
     };
 
     const FileUp = createLucideIcon('FileUp'); const Download = createLucideIcon('Download');
-    const Trash2 = createLucideIcon('Trash2'); const FileSpreadsheet = createLucideIcon('FileSpreadsheet');
-    const CheckCircle2 = createLucideIcon('CheckCircle2'); const AlertCircle = createLucideIcon('AlertCircle');
-    const Loader2 = createLucideIcon('Loader2'); const Filter = createLucideIcon('Filter');
-    const FolderOpen = createLucideIcon('FolderOpen'); const AlertTriangle = createLucideIcon('AlertTriangle');
-    const ChevronRight = createLucideIcon('ChevronRight'); const ChevronLeft = createLucideIcon('ChevronLeft');
-    const RefreshCw = createLucideIcon('RefreshCw'); const UploadCloud = createLucideIcon('UploadCloud');
-    const Database = createLucideIcon('Database'); const Check = createLucideIcon('Check');
-    const ArrowRight = createLucideIcon('ArrowRight'); const ArrowLeft = createLucideIcon('ArrowLeft');
-    const Copy = createLucideIcon('Copy'); const Home = createLucideIcon('Home');
-    const User = createLucideIcon('User'); const LogIn = createLucideIcon('LogIn');
+    const Trash2 = createLucideIcon('Trash2'); const FileSpreadsheet = createLucideIcon('FileSpreadsheet'); 
+    const CheckCircle2 = createLucideIcon('CheckCircle2'); const AlertCircle = createLucideIcon('AlertCircle'); 
+    const Loader2 = createLucideIcon('Loader2'); const Filter = createLucideIcon('Filter'); 
+    const FolderOpen = createLucideIcon('FolderOpen'); const AlertTriangle = createLucideIcon('AlertTriangle'); 
+    const ChevronRight = createLucideIcon('ChevronRight'); const ChevronLeft = createLucideIcon('ChevronLeft'); 
+    const RefreshCw = createLucideIcon('RefreshCw'); const UploadCloud = createLucideIcon('UploadCloud'); 
+    const Database = createLucideIcon('Database'); const Check = createLucideIcon('Check'); 
+    const ArrowRight = createLucideIcon('ArrowRight'); const ArrowLeft = createLucideIcon('ArrowLeft'); 
+    const Copy = createLucideIcon('Copy'); const Home = createLucideIcon('Home'); 
+    const User = createLucideIcon('User'); const LogIn = createLucideIcon('LogIn'); 
     const ExternalLink = createLucideIcon('ExternalLink');
 
     const DMLogo = ({ className }) => (
@@ -207,11 +207,11 @@
       const [loginAnimatingOut, setLoginAnimatingOut] = useState(false);
 
       // Global State
-      const [step, setStep] = useState(1);
+      const [step, setStep] = useState(1); 
       const [toast, setToast] = useState({ show: false, msg: '', sub: '', type: 'success' });
       const [isProcessing, setIsProcessing] = useState(false);
       const [isSavingToSheet, setIsSavingToSheet] = useState(false);
- 
+      
       const [userTargetUrl, setUserTargetUrl] = useState('');
       const [userKemenkesUrl, setUserKemenkesUrl] = useState('');
 
@@ -224,7 +224,7 @@
       const [database, setDatabase] = useState([]);
       const [uploadResult, setUploadResult] = useState(null);
       const [currentPage, setCurrentPage] = useState(1); // State Paginasi
- 
+      
       const [fileDM, setFileDM] = useState(null);
       const [dragActiveDM, setDragActiveDM] = useState(false);
       const [syncStatusMsg, setSyncStatusMsg] = useState(null);
@@ -252,9 +252,9 @@
         }
         setIsLoggingIn(true);
         try {
-          const response = await fetch(`${SCRIPT\\\_URL}?action=login\\\&username=${encodeURIComponent(loginForm.username)}`);
+          const response = await fetch(`${SCRIPT_URL}?action=login&username=${encodeURIComponent(loginForm.username)}`);
           const result = await response.json();
- 
+          
           if (result.success && result.data && result.data.valid) {
             setUserTargetUrl(result.data.targetUrl);
             setUserKemenkesUrl(result.data.kemenkesUrl);
@@ -280,7 +280,7 @@
       };
 
       const handleResetDatabase = () => {
-        triggerConfirm('Reset Data Spreadsheet', 'PERINGATAN: Menghapus isian pada kolom C-R pada Sheet "Puskesmas". Lanjutkan?',
+        triggerConfirm('Reset Data Spreadsheet', 'PERINGATAN: Menghapus isian pada kolom C-R pada Sheet "Puskesmas". Lanjutkan?', 
           async () => {
             setIsProcessing(true);
             try {
@@ -304,13 +304,13 @@
       const handleCopyReport = async () => {
         setIsProcessing(true);
         try {
-          const response = await fetch(`${SCRIPT\\\_URL}?action=copyRekap\\\&targetUrl=${encodeURIComponent(userTargetUrl)}`);
+          const response = await fetch(`${SCRIPT_URL}?action=copyRekap&targetUrl=${encodeURIComponent(userTargetUrl)}`);
           const result = await response.json();
           setIsProcessing(false);
           if (result.success && result.data.text && result.data.text !== "Error") {
             const textArea = document.createElement("textarea");
             textArea.value = result.data.text; document.body.appendChild(textArea); textArea.select();
-            try { document.execCommand('copy'); showToast("Berhasil Disalin", "Isian Rekap siap di-paste.", "success"); }
+            try { document.execCommand('copy'); showToast("Berhasil Disalin", "Isian Rekap siap di-paste.", "success"); } 
             catch (err) { showToast("Gagal Menyalin", "Browser Anda memblokir fungsi copy.", "error"); }
             document.body.removeChild(textArea);
           } else {
@@ -329,7 +329,7 @@
           showToast("Link Tidak Valid", "Pastikan Kolom C berisi link valid.", "error");
         }
       };
- 
+      
       const handleOpenKertasKerjaA = () => {
         if (userTargetUrl && String(userTargetUrl).trim().startsWith('http')) {
           window.open(String(userTargetUrl).trim(), '_blank');
@@ -410,7 +410,7 @@
               const colH = getCellValueDeep(sheet, r, 7); const colL = getCellValueDeep(sheet, r, 11);
 
               if (!rawF || rawF === "-" || rawF === "Data_Pasien") continue;
- 
+              
               const monthIdx = getMonthIndex(rawB); const patientId = rawF;
               const existingIndex = updatedDatabase.findIndex(p => String(p.id).trim().toLowerCase() === String(patientId).trim().toLowerCase());
               const incomingLab = (rawV !== undefined && rawV !== null && String(rawV).trim() !== "") ? String(rawV).trim() : "V";
@@ -434,13 +434,13 @@
             }
           }
           setDatabase(updatedDatabase); showToast('Matriks Berhasil Diperbarui', `${totalNew} Baru, ${totalUpdated} Diperbarui`, 'success');
- 
+          
           if (step === 1 && (totalNew > 0 || totalUpdated > 0)) {
             setIsAutoTransitioning(true);
             setTimeout(() => { showToast('Transisi Otomatis', 'Menuju Sinkronisasi...', 'success'); }, 500);
             setTimeout(() => { setStep(2); setIsAutoTransitioning(false); }, 2500);
           }
-        } catch (err) { showToast('Gagal memproses file', 'Kesalahan format', 'error'); }
+        } catch (err) { showToast('Gagal memproses file', 'Kesalahan format', 'error'); } 
         finally { setIsProcessing(false); e.target.value = null; }
       };
 
@@ -473,7 +473,7 @@
 
           const dmMap = new Map(); const dmRange = XLSX.utils.decode_range(dmSheet['!ref']);
           for (let r = 9; r <= dmRange.e.r; r++) {
-            const cellC = dmSheet[XLSX.utils.encode_cell({r: r, c: 2})]; const cellE = dmSheet[XLSX.utils.encode_cell({r: r, c: 4})];
+            const cellC = dmSheet[XLSX.utils.encode_cell({r: r, c: 2})]; const cellE = dmSheet[XLSX.utils.encode_cell({r: r, c: 4})]; 
             if (cellC && cellC.v !== undefined) {
               let key = cellC.v.toString().trim().toLowerCase(); let validDateStr = extractValidDate(cellE);
               if (validDateStr) dmMap.set(key, validDateStr);
@@ -484,8 +484,8 @@
           const updatedDatabase = database.map(patient => {
             const idKey = String(patient.id).trim().toLowerCase(); const nameKey = String(patient.name).trim().toLowerCase();
             let diagDate = todayFormatted;
-            if (dmMap.has(idKey)) { diagDate = dmMap.get(idKey); matchCount++; }
-            else if (dmMap.has(nameKey)) { diagDate = dmMap.get(nameKey); matchCount++; }
+            if (dmMap.has(idKey)) { diagDate = dmMap.get(idKey); matchCount++; } 
+            else if (dmMap.has(nameKey)) { diagDate = dmMap.get(nameKey); matchCount++; } 
             else { autoFillCount++; }
             return { ...patient, diagnosaDate: diagDate };
           });
@@ -493,7 +493,7 @@
           setDatabase(updatedDatabase);
           setSyncStatusMsg({ type: 'success', text: `Berhasil! ${matchCount} cocok. ${autoFillCount} baru.` });
           setIsAutoTransitioningFinal(true); showToast('Selesai', 'Menyimpan ke server...', 'success');
- 
+          
           setTimeout(() => { setIsAutoTransitioningFinal(false); saveToGoogleSheets(updatedDatabase); }, 1800);
         } catch (err) {
           setSyncStatusMsg({ type: 'error', text: 'GAGAL membaca file DM.' }); showToast('Gagal', 'Periksa file Excel Anda.', 'error');
@@ -527,7 +527,7 @@
           ws['!cols'] = [ {wch: 25}, {wch: 25}, {wch: 20}, {wch: 35}, {wch: 15}, {wch: 15}, ...monthHeaders.map(() => ({wch: 6})) ];
           XLSX.utils.book_append_sheet(wb, ws, desa);
         });
-        XLSX.writeFile(wb, `Laporan\\\_Pelayanan\\\_Desa\\\_${new Date().getFullYear()}.xlsx`); showToast('Berhasil', 'Laporan diunduh', 'success');
+        XLSX.writeFile(wb, `Laporan_Pelayanan_Desa_${new Date().getFullYear()}.xlsx`); showToast('Berhasil', 'Laporan diunduh', 'success');
       };
 
       const saveToGoogleSheets = async (dataToSave = database) => {
@@ -535,12 +535,12 @@
         setIsSavingToSheet(true);
         const todayStr = getTodayString();
         const currentYear = new Date().getFullYear();
- 
+        
         const dataA = dataToSave.map(() => [loggedInUser]);
-        const dataB = dataToSave.map(() => [currentYear]);
-        const dataC = dataToSave.map(p => [p.name]);
-        const dataD = dataToSave.map(p => [p.diagnosaDate === todayStr ? "01/01/2025" : p.diagnosaDate]);
-        const dataGR = dataToSave.map(p => p.months.map(m => m === '-' ? '' : m));
+        const dataB = dataToSave.map(() => [currentYear]); 
+        const dataC = dataToSave.map(p => [p.name]); 
+        const dataD = dataToSave.map(p => [p.diagnosaDate === todayStr ? "01/01/2025" : p.diagnosaDate]); 
+        const dataGR = dataToSave.map(p => p.months.map(m => m === '-' ? '' : m)); 
 
         try {
           const response = await fetch(SCRIPT_URL, {
@@ -549,18 +549,18 @@
           });
           const result = await response.json();
           setIsSavingToSheet(false);
- 
+          
           if(result.success && result.data.status === "SUCCESS") {
             showToast("Berhasil Disimpan", "Data berhasil diunggah ke Spreadsheet.", "success");
             setUploadResult(dataToSave);
             setCurrentPage(1);
             setStep(3);
-          } else {
-            showToast("Gagal Disimpan", result.error || result.data.status, "error");
+          } else { 
+            showToast("Gagal Disimpan", result.error || result.data.status, "error"); 
           }
-        } catch (error) {
-          setIsSavingToSheet(false);
-          showToast("Error Koneksi", error.message, "error");
+        } catch (error) { 
+          setIsSavingToSheet(false); 
+          showToast("Error Koneksi", error.message, "error"); 
         }
       };
 
@@ -578,11 +578,11 @@
 
       return (
         <div className="min-h-screen relative overflow-hidden neu-bg text-slate-700 font-sans selection:bg-blue-200 selection:text-blue-900 flex flex-col">
- 
+          
           {/* Overlay Login - Gaya Neumorphism */}
           {!isLoggedIn && (
-            <div className={`fixed inset-0 z-\\\[200] flex items-center justify-center transition-all duration-1000 ease-in-out ${loginAnimatingOut ? 'opacity-0 scale-110 pointer-events-none' : 'opacity-100 scale-100 neu-bg'}`}>
-              <div className="relative w-\\\[90%] max-w-md group z-10">
+            <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-1000 ease-in-out ${loginAnimatingOut ? 'opacity-0 scale-110 pointer-events-none' : 'opacity-100 scale-100 neu-bg'}`}>
+              <div className="relative w-[90%] max-w-md group z-10">
                 <div className="neu-panel p-8 md:p-10 relative overflow-hidden flex flex-col items-center transition-all duration-500 w-full">
                   <div className={`w-full transition-all duration-700 ease-in-out ${isLoggingIn ? 'opacity-0 scale-95 h-0 overflow-hidden absolute' : 'opacity-100 scale-100 relative'}`}>
                     <div className="flex flex-col items-center">
@@ -600,9 +600,9 @@
                           </div>
                           <input required type="text" placeholder="Masukkan Username" value={loginForm.username} onChange={(e) => setLoginForm({...loginForm, username: e.target.value})} className="neu-input block w-full h-[60px] pl-14 pr-6 text-left text-lg font-bold placeholder-slate-400 rounded-[1.5rem]" />
                         </div>
-                        <button type="submit" className="neu-btn mt-2 w-full h-\\\[60px] text-blue-600 font-black flex items-center justify-center gap-3">
-                          <LogIn className="w-6 h-6"/>
-                          <span className="uppercase tracking-\\\[0.2em] text-\\\[15px]">Masuk Aplikasi</span>
+                        <button type="submit" className="neu-btn mt-2 w-full h-[60px] text-blue-600 font-black flex items-center justify-center gap-3">
+                          <LogIn className="w-6 h-6"/> 
+                          <span className="uppercase tracking-[0.2em] text-[15px]">Masuk Aplikasi</span>
                         </button>
                       </form>
                     </div>
@@ -614,7 +614,7 @@
                        </div>
                     </div>
                     <h3 className="text-xl font-black text-slate-700 animate-pulse">Mengautentikasi API</h3>
-                    <p className="text-\\\[11px] font-bold text-slate-400 mt-2 uppercase tracking-\\\[0.25em]">Menghubungi Server...</p>
+                    <p className="text-[11px] font-bold text-slate-400 mt-2 uppercase tracking-[0.25em]">Menghubungi Server...</p>
                   </div>
                 </div>
               </div>
@@ -622,11 +622,11 @@
           )}
 
           {/* Konten Utama Aplikasi */}
-          <div className={`flex flex-col w-full min-h-screen transition-all duration-1000 ease-in-out ${!isLoggedIn ? 'blur-md scale-\\\[0.98] opacity-40 pointer-events-none select-none' : 'blur-none scale-100 opacity-100'}`}>
- 
+          <div className={`flex flex-col w-full min-h-screen transition-all duration-1000 ease-in-out ${!isLoggedIn ? 'blur-md scale-[0.98] opacity-40 pointer-events-none select-none' : 'blur-none scale-100 opacity-100'}`}>
+            
             {/* Header Neumorphism */}
             <header className="sticky top-4 z-50 px-4 md:px-8 mb-6">
-              <div className="neu-panel px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 max-w-\\\[1440px] mx-auto rounded-3xl">
+              <div className="neu-panel px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 max-w-[1440px] mx-auto rounded-3xl">
                 <div className="flex items-center gap-4">
                   <div className="neu-icon p-3 hidden md:flex text-blue-600 animate-float" style={{animationDuration: '6s'}}>
                     <DMLogo className="w-8 h-8" />
@@ -636,7 +636,7 @@
                       <span className="text-blue-600">SMART</span> <span className="text-orange-500">DM</span>
                     </h1>
                     <div className="w-max hidden xl:block">
-                      <p className="text-\\\[10px] font-black text-slate-500 mt-1 tracking-widest uppercase">
+                      <p className="text-[10px] font-black text-slate-500 mt-1 tracking-widest uppercase">
                         Sistem Monitoring dan Analisis Rapor Terkendali Pasien DM
                       </p>
                     </div>
@@ -665,9 +665,9 @@
               </div>
             </header>
 
-            <div className="max-w-\\\[1440px] mx-auto px-4 md:px-8 pb-8 w-full flex-grow flex flex-col relative z-10 overflow-hidden">
+            <div className="max-w-[1440px] mx-auto px-4 md:px-8 pb-8 w-full flex-grow flex flex-col relative z-10 overflow-hidden">
               <main className="relative w-full flex-1 flex flex-col overflow-x-hidden">
- 
+                
                 {/* STEP 1 */}
                 <div className={`w-full flex flex-col h-full ${getTransitionClass(1)}`}>
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 px-2">
@@ -686,7 +686,7 @@
                   </div>
 
                   {database.length === 0 ? (
-                    <label className="neu-in flex-grow flex flex-col items-center justify-center p-10 cursor-pointer transition-all duration-300 group min-h-\\\[400px]">
+                    <label className="neu-in flex-grow flex flex-col items-center justify-center p-10 cursor-pointer transition-all duration-300 group min-h-[400px]">
                       <div className="neu-icon w-24 h-24 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 animate-float">
                         <FolderOpen className="w-10 h-10 text-blue-500" />
                       </div>
@@ -714,7 +714,7 @@
                         </button>
                       </div>
 
-                      <div className="neu-panel rounded-\\\[2.5rem] flex-grow flex flex-col p-2">
+                      <div className="neu-panel rounded-[2.5rem] flex-grow flex flex-col p-2">
                         <div className="px-6 py-4 flex items-center gap-3 mb-2 border-b border-white/20">
                           <div className="neu-icon p-2 text-blue-500"><Filter className="w-4 h-4" /></div>
                           <span className="font-black text-slate-700">Preview Matriks Tersimpan</span>
@@ -722,13 +722,13 @@
                         {/* Wrapper tabel cekung */}
                         <div className="neu-in p-3 mx-2 mb-2">
                           {/* Wrapper tabel untuk membentuk sudut oval terpotong rapi */}
-                          <div className="neu-table-wrapper bg-\\\[var(--bg-color)] overflow-x-auto">
-                            <table className="w-full neu-table border-collapse min-w-\\\[800px]">
+                          <div className="neu-table-wrapper bg-[var(--bg-color)] overflow-x-auto">
+                            <table className="w-full neu-table border-collapse min-w-[800px]">
                               <thead className="sticky top-0 z-10 shadow-sm">
                                 <tr>
-                                  <th className="px-10 py-5 text-\\\[11px] font-black text-slate-500 uppercase text-left tracking-\\\[0.15em]">Profil Pasien</th>
+                                  <th className="px-10 py-5 text-[11px] font-black text-slate-500 uppercase text-left tracking-[0.15em]">Profil Pasien</th>
                                   {['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'].map(m => (
-                                    <th key={m} className="px-2 py-5 text-\\\[10px] font-black text-slate-500 text-center">{m}</th>
+                                    <th key={m} className="px-2 py-5 text-[10px] font-black text-slate-500 text-center">{m}</th>
                                   ))}
                                 </tr>
                               </thead>
@@ -738,13 +738,13 @@
                                     <td className="px-10 py-4">
                                       <div className="flex flex-col">
                                         <span className="font-bold text-slate-700 text-sm">{patient.name}</span>
-                                        <span className="text-\\\[10px] text-blue-500 font-bold mt-0.5">ID: {patient.id} | Desa: {patient.desa}</span>
+                                        <span className="text-[10px] text-blue-500 font-bold mt-0.5">ID: {patient.id} | Desa: {patient.desa}</span>
                                       </div>
                                     </td>
                                     {patient.months.map((status, idx) => (
                                       <td key={idx} className="px-1 py-4 text-center">
                                         {status && status !== '-' ? (
-                                          <span className="neu-btn cursor-default px-3 py-1 text-emerald-600 text-\\\[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
+                                          <span className="neu-btn cursor-default px-3 py-1 text-emerald-600 text-[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
                                         ) : (
                                           <span className="text-slate-400 font-medium">-</span>
                                         )}
@@ -768,8 +768,8 @@
 
                 {/* STEP 2 */}
                 <div className={`w-full max-w-5xl mx-auto flex flex-col justify-center py-4 ${getTransitionClass(2)}`}>
-                  <div className="neu-panel rounded-\\\[2.5rem] flex flex-col md:flex-row overflow-hidden p-2 gap-4 min-h-\\\[500px]">
-                    <div className="w-full md:w-2/5 p-6 md:p-10 flex flex-col justify-center neu-in rounded-\\\[2rem]">
+                  <div className="neu-panel rounded-[2.5rem] flex flex-col md:flex-row overflow-hidden p-2 gap-4 min-h-[500px]">
+                    <div className="w-full md:w-2/5 p-6 md:p-10 flex flex-col justify-center neu-in rounded-[2rem]">
                       <button onClick={() => setStep(1)} className="neu-btn px-4 py-2 text-sm font-bold text-slate-600 w-fit mb-10">
                         <ArrowLeft className="w-4 h-4" /> Kembali
                       </button>
@@ -784,7 +784,7 @@
                       </div>
                     </div>
                     <div className="w-full md:w-3/5 p-4 md:p-8 flex flex-col justify-center">
-                      <label className={`neu-in flex flex-col items-center justify-center w-full p-10 cursor-pointer min-h-\\\[300px] ${dragActiveDM ? 'neu-in-active' : ''}`}
+                      <label className={`neu-in flex flex-col items-center justify-center w-full p-10 cursor-pointer min-h-[300px] ${dragActiveDM ? 'neu-in-active' : ''}`}
                         onDragOver={(e) => { e.preventDefault(); setDragActiveDM(true); }} onDragLeave={(e) => { e.preventDefault(); setDragActiveDM(false); }}
                         onDrop={(e) => { e.preventDefault(); setDragActiveDM(false); if(e.dataTransfer.files[0]) { setFileDM(e.dataTransfer.files[0]); handleSyncProcess(e.dataTransfer.files[0]); } }}
                       >
@@ -824,46 +824,46 @@
                       </h2>
                       <p className="text-slate-500 text-sm mt-2 font-medium">Data matriks telah berhasil disimpan ke Google Spreadsheet.</p>
                     </div>
- 
+                    
                     <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto mt-4 lg:mt-0">
-                      <button onClick={handleOpenKertasKerjaA} className="neu-btn px-5 py-3 text-\\\[13px] font-bold text-blue-600 gap-2">
+                      <button onClick={handleOpenKertasKerjaA} className="neu-btn px-5 py-3 text-[13px] font-bold text-blue-600 gap-2">
                         <FileSpreadsheet className="w-4 h-4" /> Kertas Kerja A
                       </button>
-                      <button onClick={handleOpenPasteLink} className="neu-btn px-5 py-3 text-\\\[13px] font-bold text-orange-500 gap-2">
+                      <button onClick={handleOpenPasteLink} className="neu-btn px-5 py-3 text-[13px] font-bold text-orange-500 gap-2">
                         <ExternalLink className="w-4 h-4" /> Kertas Kerja B
                       </button>
-                      <button onClick={exportFinalExcel} className="neu-btn px-5 py-3 text-\\\[13px] font-bold text-emerald-600 gap-2">
+                      <button onClick={exportFinalExcel} className="neu-btn px-5 py-3 text-[13px] font-bold text-emerald-600 gap-2">
                         <Download className="w-4 h-4" /> Export Excel
                       </button>
-                      <button onClick={handleCopyReport} className="neu-btn px-5 py-3 text-\\\[13px] font-bold text-indigo-500 gap-2">
+                      <button onClick={handleCopyReport} className="neu-btn px-5 py-3 text-[13px] font-bold text-indigo-500 gap-2">
                         <Copy className="w-4 h-4" /> Salin Teks
                       </button>
-                      <button onClick={handleResetDatabase} className="neu-btn px-5 py-3 text-\\\[13px] font-bold text-rose-500 gap-2">
+                      <button onClick={handleResetDatabase} className="neu-btn px-5 py-3 text-[13px] font-bold text-rose-500 gap-2">
                         <Trash2 className="w-4 h-4" /> Reset
                       </button>
                     </div>
                   </div>
 
                   {uploadResult && (
-                    <div className="neu-panel rounded-\\\[2.5rem] flex-grow flex flex-col p-2">
+                    <div className="neu-panel rounded-[2.5rem] flex-grow flex flex-col p-2">
                       <div className="px-6 py-5 flex items-center gap-3 mb-2 border-b border-white/20">
                         <div className="neu-icon p-2 text-emerald-500">
                           <Database className="w-5 h-5" />
                         </div>
                         <span className="font-black text-slate-700">Preview Data Tersimpan ({uploadResult.length} Pasien)</span>
                       </div>
- 
+                      
                       <div className="neu-in p-3 mx-2 mb-2">
                         {/* Wadah pembungkus tabel agar sudutnya membentuk oval yang sempurna meredam di area cekung */}
-                        <div className="neu-table-wrapper bg-\\\[var(--bg-color)] overflow-x-auto min-h-\\\[400px]">
-                          <table className="w-full neu-table border-collapse min-w-\\\[1000px]">
+                        <div className="neu-table-wrapper bg-[var(--bg-color)] overflow-x-auto min-h-[400px]">
+                          <table className="w-full neu-table border-collapse min-w-[1000px]">
                             <thead className="sticky top-0 z-10 shadow-sm">
                               <tr>
-                                <th className="px-10 py-4 text-\\\[11px] font-black text-slate-500 uppercase text-left tracking-\\\[0.15em]">No</th>
-                                <th className="px-4 py-4 text-\\\[11px] font-black text-slate-500 uppercase text-left tracking-\\\[0.15em]">Profil Pasien</th>
-                                <th className="px-4 py-4 text-\\\[11px] font-black text-slate-500 uppercase text-center tracking-\\\[0.15em]">Tgl Diagnosa</th>
+                                <th className="px-10 py-4 text-[11px] font-black text-slate-500 uppercase text-left tracking-[0.15em]">No</th>
+                                <th className="px-4 py-4 text-[11px] font-black text-slate-500 uppercase text-left tracking-[0.15em]">Profil Pasien</th>
+                                <th className="px-4 py-4 text-[11px] font-black text-slate-500 uppercase text-center tracking-[0.15em]">Tgl Diagnosa</th>
                                 {['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'].map(m => (
-                                  <th key={m} className="px-2 py-4 text-\\\[10px] font-black text-slate-500 text-center">{m}</th>
+                                  <th key={m} className="px-2 py-4 text-[10px] font-black text-slate-500 text-center">{m}</th>
                                 ))}
                               </tr>
                             </thead>
@@ -876,7 +876,7 @@
                                   <td className="px-4 py-4">
                                     <div className="flex flex-col">
                                       <span className="font-bold text-slate-700 text-sm">{patient.name}</span>
-                                      <span className="text-\\\[10px] text-emerald-600 font-bold mt-0.5">ID: {patient.id} | Desa: {patient.desa}</span>
+                                      <span className="text-[10px] text-emerald-600 font-bold mt-0.5">ID: {patient.id} | Desa: {patient.desa}</span>
                                     </div>
                                   </td>
                                   <td className="px-4 py-4 text-center">
@@ -885,7 +885,7 @@
                                   {patient.months.map((status, idx) => (
                                     <td key={idx} className="px-1 py-4 text-center">
                                       {status && status !== '-' ? (
-                                        <span className="neu-btn cursor-default px-2 py-1 text-emerald-600 text-\\\[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
+                                        <span className="neu-btn cursor-default px-2 py-1 text-emerald-600 text-[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
                                       ) : (
                                         <span className="text-slate-400 font-medium">-</span>
                                       )}
@@ -897,7 +897,7 @@
                           </table>
                         </div>
                       </div>
- 
+                      
                       {/* Paginasi Neumorphism */}
                       {totalPages > 1 && (
                         <div className="px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -926,7 +926,7 @@
 
           {/* Modal Konfirmasi Neumorphism */}
           {confirmModal.show && (
-            <div className="fixed inset-0 z-\\\[100] flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
               <div className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm" onClick={closeConfirm}></div>
               <div className="neu-panel w-full max-w-md relative z-10 p-8 flex flex-col gap-6">
                 <div className="flex items-center gap-5">
@@ -946,14 +946,14 @@
 
           {/* Toast Notification Neumorphism */}
           {toast.show && (
-            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-\\\[110] animate-in slide-in-from-top-10 duration-300">
-              <div className="neu-panel px-6 py-4 flex items-center gap-4 min-w-\\\[320px] md:min-w-\\\[360px] !rounded-\\\[2rem]">
+            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[110] animate-in slide-in-from-top-10 duration-300">
+              <div className="neu-panel px-6 py-4 flex items-center gap-4 min-w-[320px] md:min-w-[360px] !rounded-[2rem]">
                 <div className={`neu-icon w-12 h-12 flex items-center justify-center flex-shrink-0 ${toast.type === 'error' ? 'text-rose-500' : toast.type === 'warning' ? 'text-amber-500' : 'text-blue-500'}`}>
                   {toast.type === 'error' ? <AlertCircle className="w-6 h-6" /> : <CheckCircle2 className="w-6 h-6" />}
                 </div>
                 <div>
                   <p className="text-sm md:text-base font-black text-slate-700 tracking-tight">{toast.msg}</p>
-                  <p className="text-\\\[11px] md:text-xs text-slate-500 font-bold mt-0.5">{toast.sub}</p>
+                  <p className="text-[11px] md:text-xs text-slate-500 font-bold mt-0.5">{toast.sub}</p>
                 </div>
               </div>
             </div>
@@ -961,17 +961,17 @@
 
           {/* Global Loading Overlay Neumorphism */}
           {(isProcessing || isSavingToSheet) && (
-            <div className="fixed inset-0 z-\\\[110] flex items-center justify-center bg-slate-900/20 backdrop-blur-sm">
-              <div className="neu-panel p-10 md:p-14 rounded-\\\[3rem] flex flex-col items-center gap-6 relative z-10">
+            <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/20 backdrop-blur-sm">
+              <div className="neu-panel p-10 md:p-14 rounded-[3rem] flex flex-col items-center gap-6 relative z-10">
                 <div className="relative w-28 h-28 flex items-center justify-center neu-in rounded-full">
                   <div className="w-16 h-16 neu-icon flex items-center justify-center text-blue-500 animate-pulse">
                     <DMLogo className="w-8 h-8" />
                   </div>
-                  <div className="absolute inset-0 border-\\\[4px] border-transparent border-t-blue-500 rounded-full animate-spin-slow"></div>
+                  <div className="absolute inset-0 border-[4px] border-transparent border-t-blue-500 rounded-full animate-spin-slow"></div>
                 </div>
                 <div className="flex flex-col text-center mt-2">
                   <span className="text-xl md:text-2xl font-black tracking-tight text-slate-700 mb-2">{isSavingToSheet ? 'Menyimpan Data...' : 'Memproses File...'}</span>
-                  <span className="text-\\\[11px] font-black text-slate-400 uppercase tracking-\\\[0.3em]">Sistem Sedang Bekerja</span>
+                  <span className="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em]">Sistem Sedang Bekerja</span>
                 </div>
               </div>
             </div>

@@ -349,6 +349,13 @@
         return null;
       };
 
+      // FUNGSI BARU: Untuk mengecek apakah nilai lab > 130 agar diwarnai merah
+      const isHighLabValue = (val) => {
+        if (!val || val === 'V' || val === '-') return false;
+        const num = parseFloat(String(val).replace(',', '.'));
+        return !isNaN(num) && num > 130;
+      };
+
       const getSmallestLabValue = (val1, val2) => {
         if (!val1 || val1 === '-') return val2 || '-';
         if (!val2 || val2 === '-') return val1;
@@ -621,6 +628,7 @@
             </div>
           )}
 
+          {}
           {/* Konten Utama Aplikasi */}
           <div className={`flex flex-col w-full min-h-screen transition-all duration-1000 ease-in-out ${!isLoggedIn ? 'blur-md scale-[0.98] opacity-40 pointer-events-none select-none' : 'blur-none scale-100 opacity-100'}`}>
             
@@ -665,6 +673,7 @@
               </div>
             </header>
 
+            {}
             <div className="max-w-[1440px] mx-auto px-4 md:px-8 pb-8 w-full flex-grow flex flex-col relative z-10 overflow-hidden">
               <main className="relative w-full flex-1 flex flex-col overflow-x-hidden">
                 
@@ -714,6 +723,7 @@
                         </button>
                       </div>
 
+                      {}
                       <div className="neu-panel rounded-[2.5rem] flex-grow flex flex-col p-2">
                         <div className="px-6 py-4 flex items-center gap-3 mb-2 border-b border-white/20">
                           <div className="neu-icon p-2 text-blue-500"><Filter className="w-4 h-4" /></div>
@@ -744,7 +754,9 @@
                                     {patient.months.map((status, idx) => (
                                       <td key={idx} className="px-1 py-4 text-center">
                                         {status && status !== '-' ? (
-                                          <span className="neu-btn cursor-default px-3 py-1 text-emerald-600 text-[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
+                                          <span className={`neu-btn cursor-default px-3 py-1 text-[10px] font-bold !rounded-lg ${isHighLabValue(status) ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                            {status === "V" ? "OK" : status}
+                                          </span>
                                         ) : (
                                           <span className="text-slate-400 font-medium">-</span>
                                         )}
@@ -766,6 +778,7 @@
                   )}
                 </div>
 
+                {}
                 {/* STEP 2 */}
                 <div className={`w-full max-w-5xl mx-auto flex flex-col justify-center py-4 ${getTransitionClass(2)}`}>
                   <div className="neu-panel rounded-[2.5rem] flex flex-col md:flex-row overflow-hidden p-2 gap-4 min-h-[500px]">
@@ -815,6 +828,7 @@
                   </div>
                 </div>
 
+                {}
                 {/* STEP 3 */}
                 <div className={`w-full flex flex-col h-full pb-10 ${getTransitionClass(3)}`}>
                   <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-6 px-2">
@@ -885,7 +899,9 @@
                                   {patient.months.map((status, idx) => (
                                     <td key={idx} className="px-1 py-4 text-center">
                                       {status && status !== '-' ? (
-                                        <span className="neu-btn cursor-default px-2 py-1 text-emerald-600 text-[10px] font-bold !rounded-lg">{status === "V" ? "OK" : status}</span>
+                                        <span className={`neu-btn cursor-default px-2 py-1 text-[10px] font-bold !rounded-lg ${isHighLabValue(status) ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                          {status === "V" ? "OK" : status}
+                                        </span>
                                       ) : (
                                         <span className="text-slate-400 font-medium">-</span>
                                       )}
@@ -924,6 +940,7 @@
             </div>
           </div>
 
+          {}
           {/* Modal Konfirmasi Neumorphism */}
           {confirmModal.show && (
             <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
